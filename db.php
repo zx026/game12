@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS log(id INTEGER PRIMARY KEY, admin_id INT, user_id INT
 CREATE TABLE IF NOT EXISTS forced_colour(mode INT NOT NULL, idx INT NOT NULL, result INT NOT NULL, PRIMARY KEY(mode, idx));
 CREATE TABLE IF NOT EXISTS forced_crash(user_id INT PRIMARY KEY, crash_at REAL NOT NULL);
 CREATE TABLE IF NOT EXISTS settings(k TEXT PRIMARY KEY, v TEXT);
-CREATE TABLE IF NOT EXISTS deposits(id INTEGER PRIMARY KEY, user_id INT NOT NULL, amount REAL NOT NULL, utr TEXT NOT NULL, status TEXT NOT NULL DEFAULT 'pending', created INT NOT NULL, done_at INT, UNIQUE(user_id, utr));");
+CREATE TABLE IF NOT EXISTS deposits(id INTEGER PRIMARY KEY, user_id INT NOT NULL, amount REAL NOT NULL, utr TEXT NOT NULL UNIQUE, status TEXT NOT NULL DEFAULT 'pending', created INT NOT NULL, done_at INT);");
 
 function csrf() { if (empty($_SESSION['csrf'])) $_SESSION['csrf'] = bin2hex(random_bytes(16)); return $_SESSION['csrf']; }
 function csrf_ok() { $t = $_SERVER['HTTP_X_CSRF'] ?? ($_POST['csrf'] ?? ''); return !empty($_SESSION['csrf']) && hash_equals($_SESSION['csrf'], (string)$t); }
